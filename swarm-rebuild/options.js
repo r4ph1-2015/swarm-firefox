@@ -1,8 +1,8 @@
 // Automatic play settings. The mode lives in chrome.storage.local; which sites it may run on is
-// whatever host access Chrome has granted (optional_host_permissions), so the two can't drift apart.
+// whatever host access the browser has granted (optional_host_permissions), so the two can't drift apart.
 // background.js watches both and registers autoplay.js on exactly those sites.
 
-// <all_urls> rather than *://*/*: Chrome only lets an extension screenshot a tab it wasn't clicked on
+// <all_urls> rather than *://*/*: The browser only lets an extension screenshot a tab it wasn't clicked on
 // with <all_urls>, and the screenshot is how canvases, video and embedded frames get rebuilt.
 const ALL = ["<all_urls>"];
 const $ = (s) => document.querySelector(s);
@@ -25,7 +25,7 @@ function parseHost(text) {
   }
 }
 
-// host -> the exact origin patterns Chrome has granted for it (ours, or ones made in Chrome's own
+// host -> the exact origin patterns the browser has granted for it (ours, or ones made in the browser's own
 // site-access menu such as https://example.com/*), so Remove revokes exactly what's there.
 async function grantedSites() {
   const { origins = [] } = await chrome.permissions.getAll();
@@ -72,7 +72,7 @@ async function render() {
     rm.type = "button";
     rm.textContent = "Remove";
     rm.addEventListener("click", async () => {
-      say((await revoke(origins)) ? `Removed ${host}.` : `Chrome kept access to ${host}. You can change it in Chrome's extension settings.`);
+      say((await revoke(origins)) ? `Removed ${host}.` : `Your browser kept access to ${host}. You can change it in your browser's extension settings.`);
       render();
     });
     li.append(name, rm);
@@ -83,7 +83,7 @@ async function render() {
 async function setMode(mode) {
   try {
     if (mode === "all" && !(await chrome.permissions.request({ origins: ALL }))) {
-      say("Chrome didn't get permission, so nothing changed.");
+      say("Your browser didn't grant permission, so nothing changed.");
       return;
     }
     // (in "sites" mode the background ignores any every-site grant that Chrome keeps)
@@ -94,7 +94,7 @@ async function setMode(mode) {
       mode === "off"
         ? revoked
           ? "The swarm only plays when you click it. Site access removed."
-          : "The swarm only plays when you click it. Chrome kept some site access; you can change it in Chrome's extension settings."
+          : "The swarm only plays when you click it. Chrome kept some site access; you can change it in your browser's extension settings."
         : mode === "all"
           ? "The swarm will play on every page you open."
           : "Add the sites you want the swarm to play on."
@@ -116,7 +116,7 @@ $("#add").addEventListener("submit", async (e) => {
   // request() must run straight from the click, before any other await
   const ok = await chrome.permissions.request({ origins: patternsFor(host) });
   if (!ok) {
-    say(`Chrome didn't get permission for ${host}.`);
+    say(`Your browser didn't grant permission for ${host}.`);
     return;
   }
   $("#host").value = "";
