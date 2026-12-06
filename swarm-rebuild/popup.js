@@ -35,7 +35,7 @@ function readPage() {
     tag:e.tagName.toLowerCase(), label:clean(e.getAttribute("aria-label") || e.id || e.className?.toString()).slice(0,100),
     text:clean(e.innerText).slice(0,260)
   })).filter(x=>x.text);
-  return { url:location.href, title, description, viewport:{width:innerWidth,height:innerHeight}, headings, structure, links, images, text };
+  return { url:location.origin + location.pathname, title, description, viewport:{width:innerWidth,height:innerHeight}, headings, structure, links, images, text };
 }
 
 function applyPreview(design) {
