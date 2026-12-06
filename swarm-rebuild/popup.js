@@ -67,7 +67,7 @@ function applyPreview(design) {
   const page = document.createElement("div"); page.id = "page"; page.className = "swarm-ai-page";
   const parsed = new DOMParser().parseFromString("<body>" + String(design.html || "") + "</body>", "text/html");
   const allowed = new Set(["main","header","nav","section","article","aside","footer","div","span","h1","h2","h3","h4","p","a","img","ul","ol","li","figure","figcaption","blockquote","small","strong","em","b","i","br","hr","button","time","address"]);
-  const forbidden = new Set(["script","style","iframe","frame","object","embed","form","input","textarea","select","option","button","video","audio","source","link","meta","base","template","svg","math"]);
+  const forbidden = new Set(["script","style","iframe","frame","object","embed","form","input","textarea","select","option","video","audio","source","link","meta","base","template","svg","math"]);
   const copySafe = (node) => {
     if (node.nodeType === Node.TEXT_NODE) return document.createTextNode(node.textContent || "");
     if (node.nodeType !== Node.ELEMENT_NODE) return null;
@@ -100,7 +100,7 @@ async function redesign(mode) {
   const prompt = $("#prompt").value.trim();
   if (!key) throw new Error("Add your OpenRouter API key first.");
   if (!prompt) throw new Error("Describe the redesign you want.");
-  if (!/^openrouter\/free$|^[\w.-]+\/[\w.-]+(?::free)?$/.test(model)) throw new Error("Enter a valid OpenRouter model ID, such as openrouter/free.");
+  if (!/^openrouter\/free$|^[\w.-]+\/[\w.-]+:free$/.test(model)) throw new Error("Enter a valid OpenRouter model ID, such as openrouter/free.");
   await chrome.storage.local.set({ openrouterKey:key, openrouterModel:model, aiPrompt:prompt });
   const tab = await activeTab();
   status("Reading the visible page structure…");
