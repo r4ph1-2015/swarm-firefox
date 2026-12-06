@@ -2,7 +2,30 @@ const $ = (s) => document.querySelector(s);
 const status = (message, kind = "") => { $("#status").textContent = message; $("#status").className = "status " + kind; };
 const DEFAULT_MODEL = "openrouter/free";
 
+async function refreshFreeModels(showStatus = true) {
+  try {
+    const response = await fetch("https://openrouter.ai/api/v1/models");
+    if (!response.ok) throw new Error("OpenRouter model catalogue unavailable.");
+    const payload = await response.json();
+    const free = (payload.data || []).filter(model => typeof model.id === "string" && model.id.endsWith(":free"))
+      .sort((a,b) => (a.name || a.id).localeCompare(b.name || b.id));
+    const list = $("#models");
+    list.replaceChildren(new Option("Automatic free-model routing", "openrouter/free"));
+    for (const model of free) {
+      const option = document.createElement("option");
+      option.value = model.id;
+      option.label = model.name ? model.name + " · " + model.id : model.id;
+      list.append(option);
+    }
+    if (showStatus) status("Loaded " + free.length + " free OpenRouter models.", "good");
+    return free.length;
+  } catch (error) {
+    if (showStatus) status("Couldn't refresh the model list. openrouter/free still works.", "");
+    return 0;
+  }
+}
 async function loadSettings() {
+  await refreshFreeModels(false);
   const saved = await chrome.storage.local.get(["openrouterKey", "openrouterModel", "aiPrompt"]);
   $("#key").value = saved.openrouterKey || "";
   $("#model").value = saved.openrouterModel || DEFAULT_MODEL;
@@ -131,7 +154,7 @@ async function redesign(mode) {
   status("Redesign ready. Close the preview to restore the original page.", "good");
 }
 
-$("#save").addEventListener("click", () => saveSettings().catch(e=>status(e.message,"error")));
+$("#save").addEventListener("click", () => saveSettings().catch(e=>status(e.message,"error")));\n$("#refresh").addEventListener("click", () => refreshFreeModels(true));
 $("#redesign").addEventListener("click", async () => {
   $("#redesign").disabled = $("#improve").disabled = true;
   try { await redesign("redesign"); } catch(e) { status(e.message,"error"); }
