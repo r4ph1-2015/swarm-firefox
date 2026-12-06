@@ -99,7 +99,7 @@ To build an upload for Firefox Add-ons, run `./scripts/package-firefox.sh`. The 
 
 Firefox notes:
 
-- Firefox 109 or newer is required for the Manifest V3 action/background setup.
+- Firefox 121 or newer is required for the Manifest V3 action/background setup.
 - Automatic playback requests optional site access in the options page, just like Chrome.
 - Browser-protected pages (such as `about:` pages and Add-ons Manager) cannot be scripted.
 
