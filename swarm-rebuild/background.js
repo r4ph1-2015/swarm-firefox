@@ -119,6 +119,10 @@ async function run(tab, { auto, documentId, stopOnly }) {
 chrome.action.onClicked.addListener((tab) => rebuild(tab));
 
 chrome.runtime.onMessage.addListener((msg, sender, reply) => {
+  if (msg && msg.type === "swarm:toggle" && Number.isInteger(msg.tabId)) {
+    chrome.tabs.get(msg.tabId).then((tab) => rebuild(tab)).then(() => reply(true)).catch(() => reply(false));
+    return true;
+  }
   // The swarm asks us to restore the page once its own canvas fully covers it.
   if (msg && msg.type === "swarm:unhide" && sender.tab) {
     const target = sender.documentId ? { tabId: sender.tab.id, documentIds: [sender.documentId] } : { tabId: sender.tab.id };
