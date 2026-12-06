@@ -154,7 +154,8 @@ async function redesign(mode) {
   status("Redesign ready. Close the preview to restore the original page.", "good");
 }
 
-$("#save").addEventListener("click", () => saveSettings().catch(e=>status(e.message,"error")));\n$("#refresh").addEventListener("click", () => refreshFreeModels(true));
+$("#save").addEventListener("click", () => saveSettings().catch(e=>status(e.message,"error")));
+$("#refresh").addEventListener("click", () => refreshFreeModels(true));
 $("#redesign").addEventListener("click", async () => {
   $("#redesign").disabled = $("#improve").disabled = true;
   try { await redesign("redesign"); } catch(e) { status(e.message,"error"); }
