@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swarm Rebuild</title>
+<style>
+:root{color-scheme:dark;--bg:#101114;--panel:#191b20;--line:#30333b;--text:#f4f5f7;--muted:#a0a4ad;--blue:#6c8cff;--blue2:#4c6de8;--green:#73d6a0}
+*{box-sizing:border-box}body{margin:0;width:390px;min-height:560px;background:var(--bg);color:var(--text);font:13px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{padding:18px}.brand{display:flex;align-items:center;gap:11px;margin-bottom:16px}.mark{width:36px;height:36px;border-radius:12px;background:linear-gradient(145deg,#8b5cf6,#3478ff);display:grid;place-items:center;font-size:19px;font-weight:800}.brand h1{font-size:16px;margin:0;font-weight:700;letter-spacing:-.3px}.brand p{margin:1px 0 0;color:var(--muted);font-size:11px}
+label{display:block;font-weight:650;margin:13px 0 6px}.hint{font-size:11px;color:var(--muted);margin:5px 0 0}input,textarea{width:100%;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text);padding:10px 11px;font:inherit;outline:none}input:focus,textarea:focus{border-color:var(--blue)}textarea{resize:vertical;min-height:82px}#key{font-family:ui-monospace,monospace;font-size:12px}.row{display:flex;gap:8px}.row>*{min-width:0;flex:1}
+button{border:0;border-radius:9px;padding:10px 12px;font:inherit;font-weight:650;font-size:12px;line-height:1.2;cursor:pointer;color:var(--text);background:#292c34}button:disabled{opacity:.55;cursor:wait}.primary{background:linear-gradient(135deg,var(--blue),var(--blue2));color:white}.secondary{background:var(--panel);border:1px solid var(--line)}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}.actions button{min-height:38px}
+.notice{margin-top:12px;padding:9px 10px;border:1px solid #343744;border-radius:9px;color:var(--muted);font-size:11px;background:#17191e}.notice strong{color:#e5e8f0}.divider{height:1px;background:var(--line);margin:16px 0 12px}.status{min-height:18px;margin:10px 1px 0;font-size:11px;color:var(--muted)}.status.error{color:#ff8989}.status.good{color:var(--green)}.tiny{font-size:10px;color:var(--muted);text-align:center;margin:10px 0 0}#model{font-family:ui-monospace,monospace;font-size:11px}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><div class="mark">S</div><div><h1>Swarm Rebuild</h1><p>Make the web look better.</p></div></div>
+  <label for="key">Your OpenRouter API key</label>
+  <div class="row"><input id="key" type="password" placeholder="sk-or-v1-…" autocomplete="off"><button id="save" class="secondary" style="flex:0 0 76px">Save key</button></div>
+  <p class="hint">Your key is stored locally in this browser and sent only to OpenRouter.</p>
+  <label for="model">Model</label>
+  <div class="row"><input id="model" list="models" value="openrouter/free" spellcheck="false"><button id="refresh" class="secondary" type="button" style="flex:0 0 42px" title="Refresh free model list" aria-label="Refresh free model list">↻</button></div>
+  <datalist id="models"><option value="openrouter/free" label="Automatic free-model routing"></datalist>
+  <p class="hint">Use <code>openrouter/free</code> for automatic free-model routing, or enter a model ID ending in <code>:free</code>.</p>
+  <label for="prompt">How should this website look?</label>
+  <textarea id="prompt" maxlength="1200">Redesign this website to look polished, modern and premium. Keep its identity, important content and useful links, but improve its layout, typography, spacing, hierarchy and mobile responsiveness.</textarea>
+  <div class="actions"><button id="redesign" class="primary">✦ AI redesign page</button><button id="improve" class="secondary">Improve current design</button></div>
+  <div class="notice"><strong>Privacy:</strong> When you run a redesign, Swarm sends a limited text-and-layout summary of the current page and your instructions to OpenRouter. Passwords, form values and editable fields are excluded. The original page stays underneath the preview.</div>
+  <div class="divider"></div>
+  <button id="swarm" class="secondary" style="width:100%">Launch original swarm animation</button>
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+  <p class="tiny">AI preview is temporary. Close it to return to the original page.</p>
+</main>
+<script src="popup.js"></script>
+</body>
+</html>
