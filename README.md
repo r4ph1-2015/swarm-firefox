@@ -1,6 +1,6 @@
 # Swarm Rebuild
 
-A Chrome extension that wipes any web page to a blank canvas and lets a swarm of multiplayer cursors build it back, live: crosshair-drawn boxes, typed text, pen-tool lines, ruler guides and ⌥-drag duplicates, until the page looks just like it did before.
+A cross-browser extension for Chrome and Firefox that wipes any web page to a blank canvas and lets a swarm of multiplayer cursors build it back, live: crosshair-drawn boxes, typed text, pen-tool lines, ruler guides and ⌥-drag duplicates, until the page looks just like it did before.
 
 ![Swarm Rebuild rebuilding a page](media/demo.webp)
 
@@ -83,6 +83,25 @@ There's a self-contained test page in [`demo/index.html`](demo/index.html) (an i
 - Web components are rebuilt as plain styled elements, so none of the page's scripts run inside the swarm's layer.
 - Very long pages are capped at about 4,000 layers / 40,000px.
 - When the swarm starts by itself on a site you chose (rather than on every site), canvases, videos and embedded frames become placeholders: Chrome only allows the screenshot after a click, or with access to all sites.
+
+## Firefox
+
+The same Manifest V3 build supports Firefox and Chrome. Firefox uses the `background.scripts` fallback while Chromium uses the service worker; the extension logic and page renderer are shared.
+
+To install in Firefox during development:
+
+1. Open `about:debugging#/runtime/this-firefox`.
+2. Choose **Load Temporary Add-on...**.
+3. Select `swarm-rebuild/manifest.json`.
+4. Open a normal website and click the Swarm Rebuild toolbar button (or press **Alt+Shift+S**).
+
+To build an upload for Firefox Add-ons, run `./scripts/package-firefox.sh`. The output is `dist/swarm-rebuild-firefox-<version>.zip`. The Chrome package remains `./scripts/package.sh`.
+
+Firefox notes:
+
+- Firefox 121 or newer is required for the Manifest V3 action/background setup.
+- Automatic playback requests optional site access in the options page, just like Chrome.
+- Browser-protected pages (such as `about:` pages and Add-ons Manager) cannot be scripted.
 
 ## Publishing
 
