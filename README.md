@@ -1,6 +1,6 @@
 # Swarm Rebuild
 
-A cross-browser extension for Chrome and Firefox that wipes any web page to a blank canvas and lets a swarm of multiplayer cursors build it back, live: crosshair-drawn boxes, typed text, pen-tool lines, ruler guides and ⌥-drag duplicates, until the page looks just like it did before.
+A cross-browser extension for Chrome and Firefox with two ways to transform a page: rebuild it visually with a swarm of animated cursors, or use AI to redesign the layout, typography and responsive styling with your own OpenRouter key.
 
 ![Swarm Rebuild rebuilding a page](media/demo.webp)
 
@@ -27,16 +27,20 @@ The store version can lag behind this repo while an update is in review. To run 
 
 ## Use
 
-- Click the toolbar icon or press **Alt+Shift+S** on any page.
-- The page fades out and the cursors orbit the site's favicon, then fan out and start building.
-- **Scroll** and the swarm chases you, with more agents joining the faster you go.
-- **Tour** auto-scrolls at the pace the swarm can keep up with. Good for screen recordings.
-- **1× / 2× / 3×** changes build speed.
-- **Sound** is on by default (🔊 in the toolbar, or press **M**). If the page hasn't been clicked yet, Chrome keeps audio locked and the button says **Tap for sound**; one click anywhere starts it.
-- **Hide** hides the toolbar for clean screen recordings (or press **H**). Move your mouse to the bottom of the screen or press **H** again to show it.
-- When it's done, the cursors flock to your mouse. **Go live** fades back to the real, clickable page; **Replay** builds it again.
-- **Esc**, **✕**, or clicking the icon again exits at any time.
-- **Play automatically** (off by default): right-click the icon → **Options** and choose *on sites I choose* or *on every site*. Chrome asks you to allow access to those sites first, and switching back to *Only when I click* gives that access up.
+- Click the toolbar icon or press **Alt+Shift+S** to open the Swarm Rebuild panel.
+- Add your own OpenRouter API key, then choose **AI redesign page** or **Improve current design**.
+- The default model, `openrouter/free`, automatically routes to an available free model. Use **↻** to refresh the live free-model catalogue, or type a model ID ending in `:free`.
+- Describe the visual changes you want. The extension sends a limited page summary and your instructions directly to OpenRouter only when you start a redesign.
+- The AI creates a temporary preview over the original page. Close the preview to reveal the untouched original website.
+- Choose **Launch original swarm animation** to use the classic cursor-swarm rebuild. Once it starts:
+  - **Scroll** and the swarm chases you, with more agents joining the faster you go.
+  - **Tour** auto-scrolls at the pace the swarm can keep up with. Good for screen recordings.
+  - **1× / 2× / 3×** changes build speed.
+  - **Sound** is on by default (🔊 in the toolbar, or press **M**).
+  - **Hide** hides the toolbar for clean screen recordings (or press **H**).
+  - **Go live** fades back to the real, clickable page; **Replay** builds it again.
+  - **Esc** or **✕** exits at any time.
+- **Play automatically** (off by default): open **Options** and choose *on sites I choose* or *on every site*. Your browser asks you to allow access to those sites first.
 
 There's a self-contained test page in [`demo/index.html`](demo/index.html) (an inner-scrolling app shell with floats, forms, cards and media). Opening local files needs **Allow access to file URLs** enabled for the extension.
 
@@ -67,8 +71,8 @@ There's a self-contained test page in [`demo/index.html`](demo/index.html) (an i
 
 | Path | What it is |
 | --- | --- |
-| `swarm-rebuild/manifest.json` | Manifest V3; permissions are `activeTab`, `scripting` and `storage`. Site access is optional and only requested if you turn on automatic play |
-| `swarm-rebuild/background.js` | Toolbar click → media-only screenshot → inject `swarm.js` (or toggle off) |
+| `swarm-rebuild/manifest.json` | Manifest V3; grants active-tab scripting, local settings storage and access to OpenRouter. Website-wide access remains optional for autoplay |
+| `swarm-rebuild/background.js` | Handles swarm toggling, autoplay and extension messages |\n| `swarm-rebuild/popup.html`, `popup.js` | AI controls, OpenRouter settings, page analysis and temporary redesign preview |
 | `swarm-rebuild/swarm.js` | Snapshot, renderer and swarm engine (one dependency-free content script) |
 | `swarm-rebuild/options.html`, `options.js` | Automatic play setting |
 | `swarm-rebuild/autoplay.js` | Tiny loader registered only on the sites where automatic play is on |

@@ -9,6 +9,6 @@ out="$root/dist/swarm-rebuild-firefox-$version.zip"
 
 mkdir -p "$root/dist"
 rm -f "$out"
-(cd "$src" && zip -r -X -q "$out" manifest.json background.js swarm.js autoplay.js options.html options.js icons -x '*.DS_Store')
+(cd "$src" && zip -r -X -q "$out" manifest.json background.js popup.html popup.js swarm.js autoplay.js options.html options.js icons -x '*.DS_Store')
 echo "Built $out"
 unzip -l "$out"
