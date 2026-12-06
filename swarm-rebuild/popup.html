@@ -20,8 +20,8 @@ button{border:0;border-radius:9px;padding:10px 12px;font:inherit;font-weight:650
   <div class="row"><input id="key" type="password" placeholder="sk-or-v1-…" autocomplete="off"><button id="save" class="secondary" style="flex:0 0 76px">Save key</button></div>
   <p class="hint">Your key is stored locally in this browser and sent only to OpenRouter.</p>
   <label for="model">Model</label>
-  <input id="model" list="models" value="openrouter/free" spellcheck="false">
-  <datalist id="models"><option value="openrouter/free"><option value="google/gemini-2.0-flash-exp:free"><option value="deepseek/deepseek-r1:free"><option value="meta-llama/llama-3.3-70b-instruct:free"></datalist>
+  <div class="row"><input id="model" list="models" value="openrouter/free" spellcheck="false"><button id="refresh" class="secondary" type="button" style="flex:0 0 42px" title="Refresh free model list" aria-label="Refresh free model list">↻</button></div>
+  <datalist id="models"><option value="openrouter/free" label="Automatic free-model routing"></datalist>
   <p class="hint">Use <code>openrouter/free</code> for automatic free-model routing, or enter a model ID ending in <code>:free</code>.</p>
   <label for="prompt">How should this website look?</label>
   <textarea id="prompt" maxlength="1200">Redesign this website to look polished, modern and premium. Keep its identity, important content and useful links, but improve its layout, typography, spacing, hierarchy and mobile responsiveness.</textarea>
